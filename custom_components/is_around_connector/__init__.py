@@ -740,7 +740,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 tmp_file.write(pdf_data)
 
             try:
-                _LOGGER.info("PDF saved to %s", tmp_path)
+                _LOGGER.info("PDF saved to %s (%d bytes)", tmp_path, len(pdf_data))
 
                 # 3. Print PDF using IPP Printer Service
                 override_printer_entity = call.data.get("printer_entity")
@@ -780,6 +780,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                         "entity_id": entity_id,
                         "file_path": str(tmp_path),
                         "copies": copies,
+                        "job_name": "Seating Map",
                     },
                     blocking=True,
                 )
@@ -905,7 +906,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 tmp_file.write(pdf_data)
 
             try:
-                _LOGGER.info("Schedule PDF saved to %s", tmp_path)
+                _LOGGER.info(
+                    "Schedule PDF saved to %s (%d bytes)", tmp_path, len(pdf_data)
+                )
 
                 override_printer_entity = call.data.get("printer_entity")
                 copies = call.data.get("copies", 1)
@@ -944,6 +947,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                         "entity_id": entity_id,
                         "file_path": str(tmp_path),
                         "copies": copies,
+                        "job_name": "Weekly Schedule",
                     },
                     blocking=True,
                 )
