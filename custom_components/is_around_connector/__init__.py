@@ -483,6 +483,7 @@ _RESULT_FUTURE_KEYS = ("operation_future", "pdf_future", "schedule_pdf_future")
         vol.Optional("request_id"): str,
         vol.Required("success"): bool,
         vol.Optional("error_message"): str,
+        vol.Optional("message"): str,
         vol.Optional("data"): dict,
     }
 )

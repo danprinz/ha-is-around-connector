@@ -83,6 +83,17 @@ def lesson_program_entity_key(event_date: str, order_index: int) -> str:
     return f"{LESSON_PROGRAM_KEY_PREFIX}{date_part}{suffix}"
 
 
+class Observance(TypedDict):
+    date: str
+    name: NotRequired[str]
+    type: NotRequired[str]
+
+
+class AttendancePushResultData(TypedDict):
+    initiatedCount: float
+    nextObservance: NotRequired[Observance]
+
+
 MessageType = Literal["General", "Birth", "Grieve", "Bar", "Bat", "Army", "Wedding"]
 
 
@@ -200,12 +211,6 @@ class MemorialsAttributes(TypedDict):
     memorials: list[MemorialAttribute]
     friendly_name: NotRequired[str]
     icon: NotRequired[str]
-
-
-class Observance(TypedDict):
-    date: str
-    name: NotRequired[str]
-    type: NotRequired[str]
 
 
 class ObservancesMessageData(TypedDict):
