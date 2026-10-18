@@ -12,5 +12,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/danprinz/ha-is-around-connector/issues",
   "requirements": [],
-  "version": "2.1.8"
+  "version": "2.2.0"
 }
