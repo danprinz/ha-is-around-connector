@@ -111,8 +111,14 @@ CommunityMessageAttribute = TypedDict(
 )
 
 
+class GroupInvite(TypedDict):
+    url: str
+    caption: str
+
+
 class CommunityMessagesAttributes(TypedDict):
     messages: list[CommunityMessageAttribute]
+    group_invite: NotRequired[GroupInvite]
     friendly_name: NotRequired[str]
     icon: NotRequired[str]
 
